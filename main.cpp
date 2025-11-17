@@ -1,6 +1,7 @@
 #include <iostream>
 #include <future>
 #include <string>
+#include <cmath>
 
 #include "threadpool.h"
 
@@ -23,8 +24,6 @@ int main()
 {
     ThreadPool pool(4);
 
-    using namespace std::chrono;
-
     std::vector<std::future<std::string>> stringFutures;
     for (int i = 1; i <= 5; ++i)
     {
@@ -35,7 +34,7 @@ int main()
 
     auto pack_task = std::make_shared<std::packaged_task<int()>>([]()
     {
-        std::this_thread::sleep_for(5s);
+        std::this_thread::sleep_for(std::chrono::seconds(5));
         return std::pow(2, 3);
     });
     auto future = pack_task->get_future();
@@ -43,7 +42,7 @@ int main()
 
     auto pack_task1 = std::make_shared<std::packaged_task<int()>>([]()
     {
-        std::this_thread::sleep_for(1s);
+        std::this_thread::sleep_for(std::chrono::seconds(1));
         return std::pow(2, 3);
     });
     auto future1 = pack_task1->get_future();
